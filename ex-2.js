@@ -3,19 +3,27 @@
 // Start coding here
 let lastMonthPaidMoreThan4000;
 let isWeekday;
-let hasBoughtProductFromITCategory ;
+let hasBoughtProductFromITCategory;
 let hasAttendedDiscountEvent;
 let isPlatinum;
 
 let hasPromotion;
 
 //John
-lastMonthPaidMoreThan4000 = true;
+let memberLevel = "Gold";
+let lastMonthPaid = 4001;
+
+lastMonthPaidMoreThan4000 = lastMonthPaid > 4000;
 isWeekday = true;
 hasBoughtProductFromITCategory = false;
 hasAttendedDiscountEvent = true;
-isPlatinum = false;
+isPlatinum = memberLevel == "Platinum";
 
-hasPromotion = (lastMonthPaidMoreThan4000 && isWeekday && !hasBoughtProductFromITCategory && !hasAttendedDiscountEvent) || isPlatinum;
+hasPromotion =
+  (lastMonthPaidMoreThan4000 &&
+    isWeekday &&
+    !hasBoughtProductFromITCategory &&
+    !hasAttendedDiscountEvent) ||
+  isPlatinum;
 
 console.log(hasPromotion);
